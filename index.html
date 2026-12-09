@@ -1,96 +1,890 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心靈溫度計｜近期情緒與壓力自我檢測</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 引入 Font Awesome 圖示庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mint: {
+              DEFAULT: '#76B59C',
+              dark: '#58977E',
+              light: '#E7F3EE',
+              soft: '#F3F9F6'
+            },
+            cream: {
+              DEFAULT: '#F9FBF9',
+              card: '#FFFFFF',
+              warm: '#F6F9F7'
+            },
+            slateDark: {
+              DEFAULT: '#243B35',
+              body: '#334741',
+              muted: '#647872'
+            },
+            coral: {
+              DEFAULT: '#E07A5F',
+              hover: '#CC674D',
+              light: '#FDF1ED',
+              amber: '#F2CC8F'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(118, 181, 156, 0.14), 0 4px 12px -2px rgba(36, 59, 53, 0.04)',
+            'card-hover': '0 14px 35px -5px rgba(118, 181, 156, 0.2), 0 6px 16px -3px rgba(36, 59, 53, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自訂平滑動畫與滾動條樣式 */
+    body {
+      background-color: #F9FBF9;
+      background-image: 
+        radial-gradient(circle at 12% 15%, rgba(118, 181, 156, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(242, 204, 143, 0.12) 0%, transparent 45%);
+      color: #334741;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 畫面切換淡入上浮動畫 */
+    .fade-slide-in {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 選項按鈕微互動 */
+    .option-btn {
+      transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .option-btn:hover {
+      transform: translateY(-2px);
+    }
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Toast 提示訊息動畫 */
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.95); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+    .toast-animate {
+      animation: toastPop 2.6s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint-light selection:text-mint-dark">
+
+  <!-- 頂部品牌識別導覽列 -->
+  <header class="w-full bg-white/80 backdrop-blur-md border-b border-mint/15 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetQuiz()">
+        <div class="w-9 h-9 rounded-xl bg-mint text-white flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-seedling text-lg"></i>
+        </div>
+        <div>
+          <span class="font-bold text-slateDark text-base sm:text-lg tracking-tight block leading-none">心靈溫度計</span>
+          <span class="text-[11px] text-mint font-medium tracking-wider">自我情緒關懷檢測站</span>
+        </div>
+      </div>
+      
+      <a href="tel:1925" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slateDark bg-mint-light/80 hover:bg-mint-light px-3 py-1.5 rounded-full transition-colors">
+        <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+        <span>24H 安心專線 <strong>1925</strong></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-2xl">
+      
+      <!-- ==================== 1. 歡迎首頁畫面 ==================== -->
+      <section id="welcome-screen" class="bg-white rounded-[20px] shadow-soft border border-mint/15 p-6 sm:p-10 text-center fade-slide-in">
+        <!-- 溫暖插畫風徽章 -->
+        <div class="relative w-24 h-24 mx-auto mb-6">
+          <div class="absolute inset-0 bg-mint-light rounded-full scale-110 opacity-70"></div>
+          <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-mint-light to-white border-2 border-mint/20 flex items-center justify-center shadow-inner">
+            <i class="fa-solid fa-sun text-4xl text-coral-amber"></i>
+            <i class="fa-solid fa-heart text-lg text-coral absolute bottom-4 right-4 bg-white rounded-full p-1 shadow-sm"></i>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-mint-light text-mint-dark text-xs font-semibold mb-4">
+          <i class="fa-regular fa-clock"></i>
+          <span>共 10 題・約需 2 分鐘</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-bold text-slateDark mb-4 leading-snug">
+          心靈溫度計｜近期情緒與壓力自我檢測
+        </h1>
+
+        <p class="text-slateDark-muted text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-8">
+          透過 10 道貼近日常的情緒與身心覺察題目，花 2 分鐘傾聽內心的聲音，了解自己近期的心理壓力指數，並獲得專屬的舒壓建議與在地心理衛生資源。
+        </p>
+
+        <!-- 特色小卡 -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8 text-left">
+          <div class="bg-cream-warm rounded-2xl p-3 sm:p-4 border border-gray-100">
+            <div class="w-8 h-8 rounded-lg bg-mint-light text-mint flex items-center justify-center mb-2">
+              <i class="fa-solid fa-ear-listen text-sm"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slateDark">覺察情緒</p>
+            <p class="text-[11px] text-slateDark-muted mt-0.5">檢視近期身心訊號</p>
+          </div>
+          <div class="bg-cream-warm rounded-2xl p-3 sm:p-4 border border-gray-100">
+            <div class="w-8 h-8 rounded-lg bg-coral-light text-coral flex items-center justify-center mb-2">
+              <i class="fa-solid fa-mug-hot text-sm"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slateDark">暖心處方</p>
+            <p class="text-[11px] text-slateDark-muted mt-0.5">專屬日常舒壓提案</p>
+          </div>
+          <div class="bg-cream-warm rounded-2xl p-3 sm:p-4 border border-gray-100">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-slateDark flex items-center justify-center mb-2">
+              <i class="fa-solid fa-hand-holding-heart text-sm"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slateDark">在地資源</p>
+            <p class="text-[11px] text-slateDark-muted mt-0.5">連結社區心理支持</p>
+          </div>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full sm:w-auto sm:min-w-[240px] bg-mint hover:bg-mint-dark text-white font-semibold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-mint/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2.5">
+          <span>開始檢測</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </section>
+
+      <!-- ==================== 2. 測驗進行中畫面 ==================== -->
+      <section id="quiz-screen" class="hidden bg-white rounded-[20px] shadow-soft border border-mint/20 p-6 sm:p-9">
+        <!-- 進度條區塊 -->
+        <div class="mb-7">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-medium mb-2.5">
+            <span class="text-mint-dark font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-feather-pointed"></i>
+              <span id="question-counter">1 / 10</span>
+            </span>
+            <span id="progress-percent" class="text-slateDark-muted">10%</span>
+          </div>
+          <div class="w-full h-2.5 bg-mint-light rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-mint to-emerald-400 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- 題目動態容器 -->
+        <div id="question-container" class="fade-slide-in">
+          <div class="mb-2">
+            <span id="question-category" class="inline-block text-[11px] font-semibold tracking-wider text-mint-dark bg-mint-light/80 px-2.5 py-0.5 rounded-md">
+              <!-- JS 動態填入維度標籤 -->
+            </span>
+          </div>
+          <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slateDark leading-snug mb-6">
+            <!-- JS 動態填入題目 -->
+          </h2>
+
+          <!-- 選項列表 -->
+          <div id="options-list" class="space-y-3.5">
+            <!-- JS 動態填入選項 -->
+          </div>
+        </div>
+
+        <!-- 底部導覽操作列 -->
+        <div class="mt-8 pt-5 border-t border-gray-100 flex items-center justify-between">
+          <button id="prev-btn" onclick="prevQuestion()" class="inline-flex items-center gap-2 text-sm font-medium text-slateDark-muted hover:text-slateDark px-4 py-2.5 rounded-xl hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+            <span>上一題</span>
+          </button>
+
+          <span class="text-xs text-slateDark-muted/80">
+            請依直覺選擇最符合近況的選項
+          </span>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 測驗結果與在地資源畫面 ==================== -->
+      <section id="result-screen" class="hidden space-y-6 fade-slide-in">
+        
+        <!-- 結果分析主卡片 -->
+        <div class="bg-white rounded-[20px] shadow-soft border border-mint/15 overflow-hidden">
+          <!-- 頂部狀態橫幅 -->
+          <div id="result-header-bg" class="px-6 py-7 sm:px-9 sm:py-8 bg-gradient-to-br from-mint-light via-mint-soft to-white border-b border-mint/15">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-mint-dark text-xs font-bold shadow-xs border border-mint/25">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>心靈溫度評估報告</span>
+              </span>
+              <span id="score-badge" class="text-xs sm:text-sm font-bold text-slateDark bg-white/95 px-3.5 py-1 rounded-full border border-mint/25 shadow-2xs">
+                您的心理壓力指數：-- / 40 分
+              </span>
+            </div>
+
+            <div class="flex items-start sm:items-center gap-4 mb-5">
+              <div id="result-icon-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0 text-3xl">
+                <!-- JS 動態填入圖示 -->
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slateDark-muted mb-1">您的心理壓力狀態分級</p>
+                <h2 id="result-title" class="text-xl sm:text-2xl font-bold text-slateDark leading-snug">
+                  <!-- JS 動態填入狀態標籤 -->
+                </h2>
+              </div>
+            </div>
+
+            <!-- 壓力指數視覺進度條 -->
+            <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-4 border border-mint/15">
+              <div class="flex items-center justify-between text-xs font-semibold text-slateDark mb-2">
+                <span>壓力光譜量表（0～40 分）</span>
+                <span id="score-level-tag" class="px-2.5 py-0.5 rounded-full bg-mint-light text-mint-dark">評估中</span>
+              </div>
+              <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
+                <div id="score-meter-bar" class="h-full rounded-full transition-all duration-700 ease-out bg-mint" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slateDark-muted mt-1.5 px-0.5">
+                <span>0 晴朗微風</span>
+                <span>9 輕度波動</span>
+                <span>19 中度累積</span>
+                <span>29～40 高度緊繃</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 暖心解析與日常建議 -->
+          <div class="p-6 sm:p-9 space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-mint-dark uppercase tracking-wider mb-2.5 flex items-center gap-2">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>給你的暖心解析</span>
+              </h3>
+              <p id="result-description" class="text-slateDark-body text-sm sm:text-base leading-relaxed bg-cream-warm p-4 sm:p-5 rounded-2xl border border-gray-100">
+                <!-- JS 動態填入解析 -->
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-coral uppercase tracking-wider mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>專屬日常舒壓小建議</span>
+              </h3>
+              <ul id="result-tips" class="space-y-2.5">
+                <!-- JS 動態填入建議清單 -->
+              </ul>
+            </div>
+
+            <!-- 分享與重測按鈕區 -->
+            <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+              <button onclick="copyShareResult()" class="flex-1 bg-mint hover:bg-mint-dark text-white font-semibold py-3.5 px-5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>複製測驗結果分享</span>
+              </button>
+              <button onclick="resetQuiz()" class="sm:w-auto bg-gray-100 hover:bg-gray-200/80 text-slateDark font-semibold py-3.5 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>重新測驗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 在地心理衛生資源推薦卡片 (JSON 數據整合) ==================== -->
+        <div id="resource-card-container" class="bg-white rounded-[20px] shadow-soft border-2 border-mint/25 overflow-hidden">
+          <!-- JS 將依據 JSON 資料動態渲染此區塊 -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾關懷提醒 -->
+  <footer class="w-full bg-white/70 border-t border-mint/15 py-6 px-4 mt-auto">
+    <div class="max-w-3xl mx-auto text-center space-y-2">
+      <p class="text-xs sm:text-sm text-slateDark font-medium">
+        <i class="fa-solid fa-hands-holding-circle text-mint mr-1"></i>
+        無論晴天或雨天，你都不是一個人。如果情緒需要出口，歡迎隨時尋求專業協助。
+      </p>
+      <p class="text-xs text-slateDark-muted">
+        衛生福利部 24 小時免付費安心專線：<a href="tel:1925" class="text-coral font-bold underline hover:text-coral-hover">1925（依舊愛我）</a> ｜ 本測驗僅供自我情緒覺察參考，非正式醫療診斷。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 浮動 Toast 提示框 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-slateDark text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-check text-mint-light"></i>
+      <span id="toast-message">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- JavaScript 邏輯與 JSON 數據 -->
+  <script>
+    /**
+     * 1. 心理衛生中心 JSON 數據 (雲林縣衛生局提供)
+     */
+    const mentalHealthResourcesJSON = [
+      {
+        "資源彙整機關": "雲林縣衛生局",
+        "據點名稱": "雲林縣社區心理衛生中心",
+        "辦理單位": "衛生局",
+        "連絡電話": "(05)5370885",
+        "傳真": "(05)5378251",
+        "地址": "雲林縣斗六市府文路34號",
+        "服務區域": null,
+        "服務時間": null,
+        "相關網址": "http://5370885.ylshb.gov.tw/",
+        "X坐標": null,
+        "Y坐標": null,
+        "備註": "sos5370885@gmail.com",
+        "最後更新時間": "20181220"
+      }
+    ];
+
+    /**
+     * 2. 通用 5 個頻率選項 (0 ~ 4 分)
+     */
+    const frequencyOptions = [
+      { label: "0", text: "完全沒有", score: 0 },
+      { label: "1", text: "偶爾如此（一週 1～2 天）", score: 1 },
+      { label: "2", text: "有時如此（一週 3～4 天）", score: 2 },
+      { label: "3", text: "經常如此（一週 5～6 天）", score: 3 },
+      { label: "4", text: "總是如此（幾乎每天）", score: 4 }
+    ];
+
+    /**
+     * 3. 心理測驗題庫資料 (10 題：涵蓋 10 大生活與心理評估維度)
+     */
+    const quizQuestions = [
+      {
+        id: 1,
+        category: "維度 01｜睡眠品質",
+        question: "最近一週，您是否感到難以入睡、半夜容易醒來，或睡醒後依然覺得沒有休息夠？"
+      },
+      {
+        id: 2,
+        category: "維度 02｜焦慮緊張",
+        question: "最近一週，您是否經常感到莫名緊張、坐立難安，或腦海裡停不下來地擔心各種事情？"
+      },
+      {
+        id: 3,
+        category: "維度 03｜易怒情緒",
+        question: "最近一週，您是否覺得自己變得比較沒有耐心，容易因為日常小事而感到煩躁或發脾氣？"
+      },
+      {
+        id: 4,
+        category: "維度 04｜低落憂鬱",
+        question: "最近一週，您是否經常感到心情沉重、悶悶不樂，或對原本喜歡的事物提不起興趣？"
+      },
+      {
+        id: 5,
+        category: "維度 05｜自我價值感",
+        question: "最近一週，您是否容易對自己感到失望、覺得自己做得不夠好，甚至產生自我懷疑？"
+      },
+      {
+        id: 6,
+        category: "維度 06｜注意力集中",
+        question: "最近一週，您在工作、學習或閱讀時，是否覺得精神難以集中、容易分心或記憶力變差？"
+      },
+      {
+        id: 7,
+        category: "維度 07｜身體疲憊感",
+        question: "最近一週，您是否常感到肩頸緊繃、胸悶頭痛，或沒有做什麼事卻覺得全身疲憊無力？"
+      },
+      {
+        id: 8,
+        category: "維度 08｜社交退縮",
+        question: "最近一週，您是否覺得與人相處很耗費力氣，只想躲起來獨處、不想回覆訊息或參與聚會？"
+      },
+      {
+        id: 9,
+        category: "維度 09｜對未來無力感",
+        question: "最近一週，當想到接下來的生活或計畫時，您是否感到迷茫、提不起勁或覺得無能為力？"
+      },
+      {
+        id: 10,
+        category: "維度 10｜情緒波動",
+        question: "最近一週，您的情緒是否容易大起大落，有時突然想哭或感到委屈卻說不出具體原因？"
+      }
+    ];
+
+    /**
+     * 4. 測驗結果區間分析資料 (總分 0 ~ 40 分)
+     */
+    const resultProfiles = [
+      {
+        min: 0,
+        max: 8,
+        badge: "心靈晴朗微風區",
+        title: "【心靈晴朗微風區】身心狀態穩定平衡",
+        icon: '<i class="fa-solid fa-sun text-amber-400"></i>',
+        headerBg: "from-mint-light via-emerald-50/70 to-white",
+        barColor: "bg-mint",
+        description: "太棒了！您近期的心理壓力指數處於非常健康的「晴朗微風區」。面對生活中的大小事務與人際互動，您擁有良好的心理韌性與自我調適能力，也能維持穩定的作息與正向能量。",
+        tips: [
+          "繼續保持規律的睡眠與適度運動，延續這份身心平衡的好狀態。",
+          "把這份溫暖分享給身邊的親友，您的好心情也能成為他人的支持力量。",
+          "偶爾為自己安排一場小旅行或喜歡的休閒活動，好好犒賞努力生活的自己。"
+        ]
+      },
+      {
+        min: 9,
+        max: 18,
+        badge: "輕度波動需舒緩",
+        title: "【輕度波動需舒緩】生活悄悄累積了些許疲憊",
+        icon: '<i class="fa-solid fa-cloud-sun text-teal-600"></i>',
+        headerBg: "from-teal-50 via-mint-light/70 to-white",
+        barColor: "bg-teal-500",
+        description: "最近的生活似乎有些忙碌，您的心靈正在經歷「輕度波動」。雖然您依然盡力把日常事情處理好，但睡眠、專注力或情緒上已經出現一點點疲憊訊號，提醒您需要適時放慢腳步喘口氣囉！",
+        tips: [
+          "每天留給自己 15～20 分鐘的「無螢幕放空時光」，聽聽輕音樂或做深呼吸伸展。",
+          "練習對不合理的要求溫柔說「不」，不必把所有責任都攬在自己身上。",
+          "睡前 1 小時遠離手機藍光，泡杯溫熱的花草茶幫助身心進入休息模式。"
+        ]
+      },
+      {
+        min: 19,
+        max: 28,
+        badge: "中度壓力累積中",
+        title: "【中度壓力累積中】身心正承受明顯負荷",
+        icon: '<i class="fa-solid fa-cloud-rain text-amber-500"></i>',
+        headerBg: "from-amber-50 via-orange-50/60 to-white",
+        barColor: "bg-amber-500",
+        description: "這陣子您辛苦了！您的壓力指數顯示目前正處於「中度壓力累積中」，可能伴隨情緒低落、易怒、疲憊感或社交退縮。這些反應代表您的心靈已經超載，請不要獨自硬撐，適時尋求傾訴與專業協助是非常重要的自我照顧。",
+        tips: [
+          "找一位信任的親友或家人聊聊近況，把心裡的委屈與壓力說出來就能減輕許多重量。",
+          "暫時降低對自己的完美主義標準，先專注完成最核心的事情，其餘允許自己延後。",
+          "歡迎聯繫下方「雲林縣社區心理衛生中心」，讓專業心理人員陪您一起梳理壓力。"
+        ]
+      },
+      {
+        min: 29,
+        max: 40,
+        badge: "高度緊繃急需陪伴",
+        title: "【高度緊繃急需陪伴】請讓專業溫暖接住您",
+        icon: '<i class="fa-solid fa-cloud-bolt text-coral"></i>',
+        headerBg: "from-coral-light via-rose-50/70 to-white",
+        barColor: "bg-coral",
+        description: "現在的您一定感到非常疲憊、無助甚至快要喘不過氣吧？您的心理壓力指數已達到「高度緊繃」區間。請記得，感到脆弱並不是您的錯，也不代表您不夠堅強——現在最重要的是讓專業的支持系統陪伴您，您不需要一個人獨自面對這一切。",
+        tips: [
+          "請立即給自己一個被支持的機會，撥打下方心理衛生中心專線 (05)5370885 或 24H 安心專線 1925。",
+          "不需要強迫自己馬上振作，先從「好好吃一頓溫熱的飯、允許自己好好休息」開始。",
+          "讓專業心理師或醫師傾聽您的困擾，陪您一步步找回內心的平靜與力量。"
+        ]
+      }
+    ];
+
+    // 狀態變數
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+    let currentResultSummary = "";
+    let isTransitioning = false;
+
+    // DOM 元素參照
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const questionCounter = document.getElementById('question-counter');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressBar = document.getElementById('progress-bar');
+    const questionContainer = document.getElementById('question-container');
+    const questionCategory = document.getElementById('question-category');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const prevBtn = document.getElementById('prev-btn');
+
+    /**
+     * 開始測驗
+     */
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      
+      welcomeScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      quizScreen.classList.add('fade-slide-in');
+      
+      renderQuestion();
+    }
+
+    /**
+     * 渲染當前題目與 5 個頻率選項 (0~4分)
+     */
+    function renderQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      const total = quizQuestions.length;
+      const step = currentQuestionIndex + 1;
+      const percent = Math.round((step / total) * 100);
+
+      // 更新進度條與文字 (例如 1 / 10)
+      questionCounter.textContent = `${step} / ${total}`;
+      progressPercent.textContent = `${percent}%`;
+      progressBar.style.width = `${percent}%`;
+
+      // 觸發題目切換動畫
+      questionContainer.classList.remove('fade-slide-in');
+      void questionContainer.offsetWidth; // 強制 reflow
+      questionContainer.classList.add('fade-slide-in');
+
+      // 填入維度標籤與題目
+      questionCategory.textContent = q.category;
+      questionText.textContent = `${step}. ${q.question}`;
+
+      // 渲染 5 個頻率選項
+      optionsList.innerHTML = '';
+      const selectedScore = userAnswers[currentQuestionIndex];
+
+      frequencyOptions.forEach((opt) => {
+        const isSelected = selectedScore === opt.score;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3.5 sm:gap-4 group ${
+          isSelected 
+            ? 'border-mint bg-mint-light/80 shadow-sm' 
+            : 'border-gray-100 bg-cream-warm hover:border-mint/50 hover:bg-mint-soft'
+        }`;
+        
+        btn.innerHTML = `
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 transition-colors ${
+            isSelected 
+              ? 'bg-mint text-white' 
+              : 'bg-white text-slateDark border border-gray-200 group-hover:border-mint group-hover:text-mint'
+          }">
+            ${opt.label}分
+          </span>
+          <span class="text-sm sm:text-base font-medium leading-snug ${
+            isSelected ? 'text-slateDark font-semibold' : 'text-slateDark-body'
+          }">
+            ${opt.text}
+          </span>
+          <span class="ml-auto text-mint ${isSelected ? 'opacity-100' : 'opacity-0'} transition-opacity">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+          </span>
+        `;
+
+        btn.onclick = () => handleSelectOption(opt.score);
+        optionsList.appendChild(btn);
+      });
+
+      // 更新上一題按鈕狀態
+      prevBtn.disabled = currentQuestionIndex === 0;
+    }
+
+    /**
+     * 處理選項點擊與自動進入下一題
+     */
+    function handleSelectOption(score) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      userAnswers[currentQuestionIndex] = score;
+      renderQuestion(); // 立即顯示選中視覺回饋
+
+      setTimeout(() => {
+        isTransitioning = false;
+        if (currentQuestionIndex < quizQuestions.length - 1) {
+          currentQuestionIndex++;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }, 260);
+    }
+
+    /**
+     * 返回上一題
+     */
+    function prevQuestion() {
+      if (currentQuestionIndex > 0 && !isTransitioning) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    /**
+     * 格式化日期字串 (YYYYMMDD -> YYYY-MM-DD)
+     */
+    function formatUpdateDate(dateStr) {
+      if (!dateStr || dateStr.length !== 8) return dateStr || '近期更新';
+      return `${dateStr.slice(0, 4)}-${dateStr.slice(4, 6)}-${dateStr.slice(6, 8)}`;
+    }
+
+    /**
+     * 計算總分並顯示結果頁與在地資源卡片 (滿分 40 分)
+     */
+    function showResults() {
+      const totalScore = userAnswers.reduce((sum, val) => sum + (val !== null ? val : 0), 0);
+      const profile = resultProfiles.find(p => totalScore >= p.min && totalScore <= p.max) || resultProfiles[0];
+      const scorePercent = Math.min(100, Math.round((totalScore / 40) * 100));
+
+      // 儲存分享摘要文字
+      currentResultSummary = `【心靈溫度計｜自我情緒檢測結果】\n您的心理壓力指數：${totalScore} / 40 分\n評估分級：${profile.title}\n\n花 2 分鐘傾聽內心的聲音，一起照顧自己的心理健康！`;
+
+      // 填入結果資訊
+      const headerBg = document.getElementById('result-header-bg');
+      headerBg.className = `px-6 py-7 sm:px-9 sm:py-8 bg-gradient-to-br ${profile.headerBg} border-b border-mint/15`;
+      
+      document.getElementById('score-badge').textContent = `您的心理壓力指數：${totalScore} / 40 分`;
+      document.getElementById('result-icon-box').innerHTML = profile.icon;
+      document.getElementById('result-title').textContent = profile.title;
+      document.getElementById('result-description').textContent = profile.description;
+
+      // 更新視覺進度條與狀態標籤
+      const levelTag = document.getElementById('score-level-tag');
+      levelTag.textContent = `${profile.badge}（${totalScore} 分）`;
+      
+      const meterBar = document.getElementById('score-meter-bar');
+      meterBar.className = `h-full rounded-full transition-all duration-700 ease-out ${profile.barColor}`;
+      setTimeout(() => {
+        meterBar.style.width = `${Math.max(4, scorePercent)}%`;
+      }, 80);
+
+      // 填入建議清單
+      const tipsList = document.getElementById('result-tips');
+      tipsList.innerHTML = profile.tips.map(tip => `
+        <li class="flex items-start gap-3 text-sm sm:text-base text-slateDark-body bg-cream-warm px-4 py-3 rounded-xl border border-gray-100">
+          <i class="fa-solid fa-leaf text-mint mt-1 shrink-0"></i>
+          <span>${tip}</span>
+        </li>
+      `).join('');
+
+      // 渲染 JSON 在地心理衛生資源卡片
+      renderResourceCard();
+
+      // 切換畫面並捲動至頂部
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 動態渲染 JSON 心理衛生資源卡片 (優雅處理 null 值)
+     */
+    function renderResourceCard() {
+      const container = document.getElementById('resource-card-container');
+      const data = mentalHealthResourcesJSON[0];
+      if (!data) return;
+
+      // 處理電話格式供 tel: 連結使用
+      const cleanPhone = data["連絡電話"] ? data["連絡電話"].replace(/[^0-9]/g, '') : '';
+      // 處理 Google Maps 搜尋網址
+      const mapsUrl = data["地址"] 
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data["地址"])}` 
+        : '#';
+      // 處理 null 欄位顯示邏輯
+      const serviceArea = data["服務區域"] ? data["服務區域"] : '依中心公告為準';
+      const serviceTime = data["服務時間"] ? data["服務時間"] : '依中心公告為準';
+      const formattedDate = formatUpdateDate(data["最後更新時間"]);
+
+      container.innerHTML = `
+        <!-- 資源卡片標題列 -->
+        <div class="bg-mint px-6 py-5 sm:px-8 text-white flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-lg">
+              <i class="fa-solid fa-hospital-user"></i>
+            </div>
+            <div>
+              <span class="text-xs text-white/90 font-medium block">在地專業心理衛生支持資源</span>
+              <h3 class="text-lg sm:text-xl font-bold tracking-wide">${data["據點名稱"]}</h3>
+            </div>
+          </div>
+          <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">
+            彙整機關：${data["資源彙整機關"]}
+          </span>
+        </div>
+
+        <!-- 資源詳細資訊內容 -->
+        <div class="p-6 sm:p-8 space-y-5">
+          <p class="text-sm text-slateDark-muted leading-relaxed">
+            如果您需要專業心理諮詢、傾訴管道或相關衛教資訊，歡迎隨時聯繫在地心理衛生中心，讓溫暖的專業團隊陪伴您：
+          </p>
+
+          <!-- 資訊網格 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <!-- 辦理單位 -->
+            <div class="bg-cream-warm p-3.5 rounded-xl border border-gray-100 flex items-start gap-3">
+              <i class="fa-solid fa-building-shield text-mint mt-0.5 w-4 text-center"></i>
+              <div>
+                <span class="text-xs text-slateDark-muted block">辦理單位</span>
+                <span class="font-semibold text-slateDark">${data["辦理單位"] || '衛生局'}</span>
+              </div>
+            </div>
+
+            <!-- 連絡電話 -->
+            <div class="bg-cream-warm p-3.5 rounded-xl border border-gray-100 flex items-start gap-3">
+              <i class="fa-solid fa-phone-volume text-coral mt-0.5 w-4 text-center"></i>
+              <div>
+                <span class="text-xs text-slateDark-muted block">連絡電話</span>
+                <a href="tel:${cleanPhone}" class="font-bold text-slateDark hover:text-coral transition-colors">${data["連絡電話"]}</a>
+              </div>
+            </div>
+
+            <!-- 傳真 -->
+            <div class="bg-cream-warm p-3.5 rounded-xl border border-gray-100 flex items-start gap-3">
+              <i class="fa-solid fa-fax text-mint mt-0.5 w-4 text-center"></i>
+              <div>
+                <span class="text-xs text-slateDark-muted block">傳真號碼</span>
+                <span class="font-semibold text-slateDark">${data["傳真"] || '無'}</span>
+              </div>
+            </div>
+
+            <!-- 服務區域與時間 (優雅處理 null) -->
+            <div class="bg-cream-warm p-3.5 rounded-xl border border-gray-100 flex items-start gap-3">
+              <i class="fa-regular fa-clock text-mint mt-0.5 w-4 text-center"></i>
+              <div>
+                <span class="text-xs text-slateDark-muted block">服務時間 / 區域</span>
+                <span class="font-medium text-slateDark-body">${serviceTime}（${serviceArea}）</span>
+              </div>
+            </div>
+
+            <!-- 地址 (滿版) -->
+            <div class="sm:col-span-2 bg-cream-warm p-3.5 rounded-xl border border-gray-100 flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-coral mt-0.5 w-4 text-center"></i>
+              <div class="flex-grow">
+                <span class="text-xs text-slateDark-muted block">中心地址</span>
+                <span class="font-semibold text-slateDark">${data["地址"]}</span>
+              </div>
+            </div>
+
+            <!-- 備註 / 電子信箱 (滿版) -->
+            ${data["備註"] ? `
+            <div class="sm:col-span-2 bg-mint-soft p-3.5 rounded-xl border border-mint/20 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-envelope text-mint w-4 text-center"></i>
+                <div>
+                  <span class="text-xs text-slateDark-muted block">諮詢信箱（備註）</span>
+                  <a href="mailto:${data["備註"]}" class="font-semibold text-mint-dark hover:underline break-all">${data["備註"]}</a>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('${data["備註"]}', '已複製電子信箱：${data["備註"]}')" class="text-xs bg-white hover:bg-mint hover:text-white text-mint-dark border border-mint/30 px-3 py-1.5 rounded-lg font-medium transition-colors inline-flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-regular fa-copy"></i>
+                <span>複製信箱</span>
+              </button>
+            </div>
+            ` : ''}
+          </div>
+
+          <!-- 快捷行動按鈕群組 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <!-- 一鍵撥號 -->
+            <a href="tel:${cleanPhone}" class="bg-coral hover:bg-coral-hover text-white font-semibold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-phone"></i>
+              <span>一鍵撥打諮詢</span>
+            </a>
+
+            <!-- 開啟地圖 -->
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="bg-mint-light hover:bg-mint hover:text-white text-mint-dark font-semibold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <span>開啟地圖導航</span>
+            </a>
+
+            <!-- 前往官方網站 -->
+            <a href="${data["相關網址"]}" target="_blank" rel="noopener noreferrer" class="bg-slateDark hover:bg-slateDark/90 text-white font-semibold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>前往官方網站</span>
+            </a>
+          </div>
+
+          <!-- 資料來源與更新時間註記 -->
+          <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between text-[11px] text-slateDark-muted gap-2">
+            <span>資料彙整機關：${data["資源彙整機關"]}</span>
+            <span>最後更新時間：${formattedDate}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 重新測驗
+     */
+    function resetQuiz() {
+      currentQuestionIndex = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      welcomeScreen.classList.remove('fade-slide-in');
+      void welcomeScreen.offsetWidth;
+      welcomeScreen.classList.add('fade-slide-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 複製測驗結果分享文字
+     */
+    function copyShareResult() {
+      copyText(currentResultSummary, '已複製測驗結果文字，歡迎分享給親友！');
+    }
+
+    /**
+     * 通用安全複製文字函式 (相容 iFrame 環境)
+     */
+    function copyText(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字複製');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    /**
+     * 顯示底部 Toast 提示訊息
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      
+      toastMsg.textContent = message;
+      toastBox.classList.remove('hidden', 'toast-animate');
+      void toastBox.offsetWidth;
+      toastBox.classList.add('toast-animate');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 2600);
+    }
+  </script>
+</body>
 </html>
